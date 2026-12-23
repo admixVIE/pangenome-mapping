@@ -65,3 +65,5 @@ benchmarking/reads_simulation/logs/
 benchmarking/reads_simulation/summary/
 # SLURM step scripts of the read simulation stay local (documented in benchmarking/simulate_reads.sh)
 benchmarking/reads_simulation/scripts/*
+# toy-data generator stays local
+mapping/test/make_test_data.sh
