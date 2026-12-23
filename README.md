@@ -21,24 +21,28 @@ k-mers (haplotype sampling, Sirén et al. 2024) and maps the reads to it.
 git clone https://github.com/admixVIE/pangenome-mapping.git
 cd pangenome-mapping
 
-bash references/download_references.sh   # hg38 + HPRC graph, ~25 GB, once
-
 cp config.example.sh config.sh           # your local settings (git-ignored)
 $EDITOR config.sh
 ```
 
 In `config.sh`, set:
 
+- `load_environment()`: how to load the tools (module or conda)
 - `PANGENOME_ROOT`: folder with the pangenome graph and its indexes
 - `REF_FA`: path to the reference genome (hg38 FASTA)
-- `load_environment()`: how to load the tools (module or conda)
 - `MAP_KMER` / `MAP_WINDOW` (optional): mapping minimizer k and w
   (default k=29, w=11)
 
-Check the setup with a small test:
+Check that the tools work with a small test (needs no downloads):
 
 ```bash
 bash mapping/test/test_run.sh
+```
+
+Then download the reference files (hg38 + HPRC graph, ~26 GB, once):
+
+```bash
+bash references/download_references.sh
 ```
 
 ## Input
