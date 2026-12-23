@@ -1,24 +1,19 @@
-# Benchmarking (hap.py)
+# Benchmarking
 
-Scores variant calls made from the simulated reads (see `../reads_simulation/`)
-against the HG002 T2T-Q100 v1.1 small-variant truth set with **hap.py**
-(vcfeval engine, run through an apptainer image).
+Compares linear and pangenome mapping on simulated ancient-DNA-like reads.
 
-| script | what it does |
-|---|---|
-| `scripts/happy_array.sbatch` | one SLURM array script: builds the confidence call set from `raw.vcf.gz` (PASS, `DP >= MIN_DP`, het allele balance 0.3-0.7) and scores it with hap.py; `MIN_DP` defaults to 5 |
-| `lib/` | `hetfilt_0.3_0.7.awk` (het allele-balance filter), `rtg-wrapped-mem` (caps rtg's Java heap; optional, drop `--engine-vcfeval-path` if you have enough RAM) |
+## Read simulation
 
-Summary tables and plots are not included: `postproc/results/summary_happy.tsv`
-is a plain TSV (arm, set, coverage, threshold tag, hap.py columns) to plot as you like.
+Reads are simulated from the HG002 T2T-Q100 v1.1 assembly
+([doi:10.1101/2025.09.21.677443](https://doi.org/10.1101/2025.09.21.677443))
+with [gargammel](https://github.com/grenaud/gargammel), then adapter-trimmed and
+merged with [leeHom](https://github.com/grenaud/leeHom).
 
-## Setup
+36 sets: 3 read lengths x 3 damage levels x 4 coverages
 
-```bash
-cd benchmarking
-cp config.example.sh config.sh && $EDITOR config.sh   # truth dir, hap.py image, rtg-tools, BENCH_ROOT
-sbatch --array=0-N --export=ALL,LIST=/path/to/list.txt scripts/happy_array.sbatch
-# other depth threshold, e.g. 1x sets:  --export=ALL,LIST=...,MIN_DP=1
-```
+## Scoring
 
-Not tested outside the original cluster.
+**Ground truth:** the GIAB HG002 assembly-based small-variant benchmark, built
+from the same T2T-Q100 v1.1 assembly. Calls are scored with hap.py (vcfeval
+engine), following the
+[GIAB recommendation for benchmarking small variants](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/NIST_HG002_v5.0q_variant-benchmarksets_README.md).

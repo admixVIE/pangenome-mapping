@@ -56,10 +56,10 @@ mapping/test/work/
 # --- benchmarking: local config (never commit) ---
 benchmarking/config.sh
 
-# --- reads_simulation: generated data and the gargammel checkout ---
-reads_simulation/tools/
-reads_simulation/input/
-reads_simulation/length/
-reads_simulation/reads/
-reads_simulation/logs/
-reads_simulation/summary/
+# --- benchmarking/reads_simulation: generated data and the gargammel checkout ---
+benchmarking/reads_simulation/tools/
+benchmarking/reads_simulation/input/
+benchmarking/reads_simulation/length/
+benchmarking/reads_simulation/reads/
+benchmarking/reads_simulation/logs/
+benchmarking/reads_simulation/summary/

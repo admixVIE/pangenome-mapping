@@ -7,7 +7,7 @@
 #SBATCH --output=logs/%x_%A_%a.out
 #SBATCH --error=logs/%x_%A_%a.err
 set -euo pipefail
-cd "${SLURM_SUBMIT_DIR:?submit from the reads_simulation/ directory}"
+cd "${SLURM_SUBMIT_DIR:?submit from the benchmarking/reads_simulation/ directory}"
 source scripts/config.sh
 I=$SLURM_ARRAY_TASK_ID
 CHUNK=$(( I % NCHUNK ))
